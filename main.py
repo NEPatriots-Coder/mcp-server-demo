@@ -1,25 +1,32 @@
 try:
-    from mcp.server.fastmcp import FastMCP
-except Exception:
+    from mcp.server.fastmcp import FastMCP  # real implementation
+    _USING_REAL_FASTMCP = True
+except ImportError:
     # Fallback stub for environments where mcp.server.fastmcp is not installed.
+    from typing import Callable, Any
+
+    _USING_REAL_FASTMCP = False
+
     class FastMCP:
         def __init__(self, name: str):
             self.name = name
 
-        def tool(self):
-            def decorator(func):
+        def tool(self) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
+            def decorator(func: Callable[..., Any]) -> Callable[..., Any]:
                 return func
             return decorator
 
-        def resource(self, pattern: str):
-            def decorator(func):
+        def resource(self, pattern: str) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
+            def decorator(func: Callable[..., Any]) -> Callable[..., Any]:
                 return func
             return decorator
 
-        def prompt(self):
-            def decorator(func):
+        def prompt(self) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
+            def decorator(func: Callable[..., Any]) -> Callable[..., Any]:
                 return func
             return decorator
+
+print(f"Using real FastMCP: {_USING_REAL_FASTMCP}")
 
 mcp = FastMCP('Demo')
 
@@ -49,7 +56,7 @@ def greet_user(name: str, style: str = "friendly") -> str:
 
 
 
-def main():
+def main() -> None:
     print("Hello from mcp-server-demo!")
 
 
